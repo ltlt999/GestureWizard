@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">手势精灵</string>
+    <string name="start_service">开启手势控制</string>
+    <string name="stop_service">停止手势控制</string>
+    <string name="service_running">手势识别运行中</string>
+    <string name="service_not_running">手势识别已停止</string>
+    <string name="camera_permission">需要相机权限来识别手势</string>
+    <string name="overlay_permission">需要悬浮窗权限以显示摄像头预览</string>
+    <string name="accessibility_permission">需要无障碍权限来执行屏幕操作</string>
+    <string name="notification_channel">手势控制服务</string>
+    <string name="notification_text">正在通过前置摄像头识别手势</string>
+    <string name="gesture_up_tip">👆 手往上挥 = 上滑</string>
+    <string name="gesture_down_tip">👇 手往下挥 = 下滑</string>
+    <string name="gesture_like_tip">👍 竖大拇指 = 点赞</string>
+    <string name="toggle_up_label">👆 上滑手势</string>
+    <string name="toggle_down_label">👇 下滑手势</string>
+    <string name="toggle_ok_label">👍 竖大拇指（点赞）</string>
+    <string name="toggle_up_summary">手往上挥执行上滑</string>
+    <string name="toggle_down_summary">手往下挥执行下滑</string>
+    <string name="toggle_ok_summary">竖大拇指执行点赞</string>
+    <string name="settings_title">手势开关</string>
+    <string name="sensitivity_label">灵敏度</string>
+    <string name="sensitivity_low">低</string>
+    <string name="sensitivity_medium">中</string>
+    <string name="sensitivity_high">高</string>
+    <string name="cooldown_label">触发间隔</string>
+    <string name="accessibility_description">用于执行手势对应的屏幕操作（滑动和点击）</string>
+    <string name="model_downloading">正在下载识别模型…</string>
+    <string name="model_ready">模型就绪</string>
+    <string name="model_error">模型下载失败，请检查网络</string>
+    <string name="gesture_detected">检测到手势</string>
+    <string name="like_action">点赞</string>
+    <string name="swipe_up_action">上滑</string>
+    <string name="swipe_down_action">下滑</string>
+</resources>

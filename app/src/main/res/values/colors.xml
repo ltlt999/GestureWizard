@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 主色调 - 深空蓝 -->
+    <color name="primary">#FF6C63FF</color>
+    <color name="primary_variant">#FF5A52E0</color>
+    <color name="primary_dark">#FF3D37A3</color>
+    <color name="secondary">#FF00D4AA</color>
+    <color name="secondary_variant">#FF00B894</color>
+
+    <!-- 背景色 -->
+    <color name="background_dark">#FF0D0D1A</color>
+    <color name="background_card">#FF1A1A2E</color>
+    <color name="background_surface">#FF252540</color>
+    <color name="background_overlay">#CC000000</color>
+
+    <!-- 文字色 -->
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#B3FFFFFF</color>
+    <color name="text_hint">#66FFFFFF</color>
+
+    <!-- 功能色 -->
+    <color name="gesture_up">#FF6C63FF</color>
+    <color name="gesture_down">#FF00D4AA</color>
+    <color name="gesture_like">#FFFF6B6B</color>
+    <color name="success">#FF00D4AA</color>
+    <color name="warning">#FFFFB347</color>
+    <color name="error">#FFFF6B6B</color>
+
+    <!-- 透明色 -->
+    <color name="white_alpha10">#1AFFFFFF</color>
+    <color name="white_alpha20">#33FFFFFF</color>
+    <color name="white_alpha50">#80FFFFFF</color>
+</resources>

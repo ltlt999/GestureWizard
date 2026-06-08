@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Hand icon for notification -->
+    <path
+        android:fillColor="#FF6C63FF"
+        android:pathData="M24,4C12.96,4 4,12.96 4,24s8.96,20 20,20s20,-8.96 20,-20S35.04,4 24,4zM24,40c-8.82,0 -16,-7.18 -16,-16S15.18,8 24,8s16,7.18 16,16s-7.18,16 -16,16z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M17,16c0.55,0 1,0.45 1,1v8c0,0.55 -0.45,1 -1,1s-1,-0.45 -1,-1v-8c0,-0.55 0.45,-1 1,-1zM21,14c0.55,0 1,0.45 1,1v12c0,0.55 -0.45,1 -1,1s-1,-0.45 -1,-1V15c0,-0.55 0.45,-1 1,-1zM25,12c0.55,0 1,0.45 1,1v16c0,0.55 -0.45,1 -1,1s-1,-0.45 -1,-1V13c0,-0.55 0.45,-1 1,-1zM29,15c0.55,0 1,0.45 1,1v10c0,0.55 -0.45,1 -1,1s-1,-0.45 -1,-1V16c0,-0.55 0.45,-1 1,-1zM33,18c0.55,0 1,0.45 1,1v4c0,0.55 -0.45,1 -1,1s-1,-0.45 -1,-1v-4c0,-0.55 0.45,-1 1,-1z" />
+</vector>
