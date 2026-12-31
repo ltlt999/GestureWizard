@@ -2,7 +2,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- 必要权限 -->
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
@@ -25,7 +24,6 @@
         android:theme="@style/Theme.GestureControl"
         tools:targetApi="34">
 
-        <!-- 主界面 -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -36,13 +34,11 @@
             </intent-filter>
         </activity>
 
-        <!-- 前台服务（摄像头后台运行） -->
         <service
             android:name=".GestureControlService"
             android:foregroundServiceType="camera"
             android:exported="false" />
 
-        <!-- 无障碍服务（执行手势操作） -->
         <service
             android:name=".GestureAccessibilityService"
             android:exported="true"

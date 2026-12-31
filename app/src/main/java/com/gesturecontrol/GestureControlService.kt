@@ -12,10 +12,6 @@ import android.widget.Toast
 import androidx.core.app.NotificationCompat
 import androidx.lifecycle.LifecycleService
 
-/**
- * 前台手势控制服务 - 负责管理摄像头预览悬浮窗和手势识别
- * 以后台方式运行，保持手势识别不中断
- */
 class GestureControlService : LifecycleService() {
 
     companion object {
@@ -36,19 +32,15 @@ class GestureControlService : LifecycleService() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        // 🔴 关键修复：必须调用 super，通知 LifecycleService 的生命周期分发器
         super.onStartCommand(intent, flags, startId)
         GestureLogger.d(TAG, "服务启动")
 
         try {
-            // 启动前台服务通知
             val notification = createNotification()
             startForeground(NOTIFICATION_ID, notification)
 
-            // 初始化手势识别器
             gestureRecognizer = HandGestureRecognizer(this)
 
-            // 从 SharedPreferences 读取手势开关状态
             val prefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(this)
             gestureRecognizer?.enableSwipeUp = prefs.getBoolean("gesture_swipe_up", true)
             gestureRecognizer?.enableSwipeDown = prefs.getBoolean("gesture_swipe_down", true)
@@ -68,7 +60,6 @@ class GestureControlService : LifecycleService() {
             }
             gestureRecognizer?.initialize()
 
-            // 创建悬浮窗
             cameraOverlay = CameraOverlayView(this)
             cameraOverlay?.gestureRecognizer = gestureRecognizer
             cameraOverlay?.show()
@@ -82,16 +73,13 @@ class GestureControlService : LifecycleService() {
         return START_STICKY
     }
 
-    /** 处理识别到的手势 */
     private fun handleGesture(gesture: GestureType) {
         GestureLogger.d(TAG, "处理手势: $gesture")
 
-        // UI 操作必须在主线程
         mainHandler.post {
             cameraOverlay?.showGestureFeedback(gesture)
         }
 
-        // 执行对应操作（无障碍手势分发可以在后台线程）
         val actionHandler = GestureControlApp.actionHandler
         try {
             when (gesture) {
@@ -125,7 +113,6 @@ class GestureControlService : LifecycleService() {
         } catch (_: Exception) {}
     }
 
-    /** 创建通知渠道 */
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
@@ -141,7 +128,6 @@ class GestureControlService : LifecycleService() {
         }
     }
 
-    /** 创建前台服务通知 */
     private fun createNotification(): Notification {
         val openIntent = Intent(this, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP

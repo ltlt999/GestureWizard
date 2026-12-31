@@ -12,9 +12,6 @@ import android.os.Vibrator
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 
-/**
- * 手势动作处理器 - 将识别到的手势转换为屏幕操作
- */
 class GestureActionHandler(private val context: Context) {
 
     companion object {
@@ -22,7 +19,6 @@ class GestureActionHandler(private val context: Context) {
         private const val SWIPE_DURATION_MS = 200L
         private const val DOUBLE_TAP_INTERVAL_MS = 80L
 
-        // 屏幕尺寸比例 - 滑动手势的起始/结束位置
         private const val SWIPE_START_Y_RATIO = 0.7f
         private const val SWIPE_END_Y_RATIO = 0.3f
         private const val SWIPE_X_RATIO = 0.5f
@@ -32,12 +28,10 @@ class GestureActionHandler(private val context: Context) {
     private var accessibilityService: GestureAccessibilityService? = null
     private val vibrator = context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
 
-    /** 设置无障碍服务引用 */
     fun setAccessibilityService(service: GestureAccessibilityService?) {
         accessibilityService = service
     }
 
-    /** 向下滑动 */
     fun performSwipeDown() {
         Log.d(TAG, "执行下滑操作")
         vibrate(100)
@@ -55,7 +49,6 @@ class GestureActionHandler(private val context: Context) {
         val startY = (height * SWIPE_START_Y_RATIO).toInt()
         val endY = (height * SWIPE_END_Y_RATIO).toInt()
 
-        // 从下往上滑 = 下滑操作（在短视频APP中通常是上一个视频）
         val path = Path().apply {
             moveTo(x.toFloat(), startY.toFloat())
             lineTo(x.toFloat(), endY.toFloat())
@@ -71,7 +64,6 @@ class GestureActionHandler(private val context: Context) {
         service.dispatchGesture(gestureBuilder.build(), null, null)
     }
 
-    /** 向上滑动（下一个视频） */
     fun performSwipeUp() {
         Log.d(TAG, "执行上滑操作")
         vibrate(100)
@@ -89,7 +81,6 @@ class GestureActionHandler(private val context: Context) {
         val startY = (height * SWIPE_END_Y_RATIO).toInt()
         val endY = (height * SWIPE_START_Y_RATIO).toInt()
 
-        // 从下往上滑 = 上滑操作（在短视频APP中通常是下一个视频）
         val path = Path().apply {
             moveTo(x.toFloat(), startY.toFloat())
             lineTo(x.toFloat(), endY.toFloat())
@@ -105,7 +96,6 @@ class GestureActionHandler(private val context: Context) {
         service.dispatchGesture(gestureBuilder.build(), null, null)
     }
 
-    /** 双击点赞 */
     fun performDoubleTap() {
         Log.d(TAG, "执行点赞（双击）")
         vibrate(200)
@@ -119,7 +109,6 @@ class GestureActionHandler(private val context: Context) {
         val centerX = displayMetrics.widthPixels / 2
         val centerY = displayMetrics.heightPixels / 2
 
-        // 第一次点击
         val tapPath1 = Path().apply {
             moveTo(centerX.toFloat(), centerY.toFloat())
         }
@@ -131,7 +120,6 @@ class GestureActionHandler(private val context: Context) {
             )
         )
 
-        // 第二次点击
         val tapPath2 = Path().apply {
             moveTo(centerX.toFloat(), centerY.toFloat())
         }
@@ -143,7 +131,6 @@ class GestureActionHandler(private val context: Context) {
             )
         )
 
-        // 分发双击手势
         service.dispatchGesture(tapBuilder1.build(), null, null)
 
         handler.postDelayed({

@@ -19,9 +19,6 @@ import androidx.core.content.ContextCompat
 import androidx.preference.PreferenceManager
 import com.gesturecontrol.databinding.ActivityMainBinding
 
-/**
- * 主界面 - 权限管理、服务控制
- */
 class MainActivity : AppCompatActivity() {
 
     companion object {
@@ -31,7 +28,6 @@ class MainActivity : AppCompatActivity() {
         private const val PREF_DOWN = "gesture_swipe_down"
         private const val PREF_THUMBS = "gesture_thumbs"
 
-        /** 给 HandGestureRecognizer 调用的静态方法 */
         fun isSwipeUpEnabled(ctx: Context) = PreferenceManager.getDefaultSharedPreferences(ctx).getBoolean(PREF_UP, true)
         fun isSwipeDownEnabled(ctx: Context) = PreferenceManager.getDefaultSharedPreferences(ctx).getBoolean(PREF_DOWN, true)
         fun isThumbsUpGestureEnabled(ctx: Context) = PreferenceManager.getDefaultSharedPreferences(ctx).getBoolean(PREF_THUMBS, true)
@@ -41,7 +37,6 @@ class MainActivity : AppCompatActivity() {
     private var isServiceRunning = false
     private var modelReady = false
 
-    // 相机权限请求
     private val cameraPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
@@ -69,7 +64,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupUI() {
-        // 初始状态
         updateServiceStatus(false)
     }
 
@@ -82,12 +76,10 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // 查看日志按钮
         binding.btnViewLogs.setOnClickListener {
             showLogDialog()
         }
 
-        // 手势开关 - 保存到 SharedPreferences
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
         binding.switchUp.isChecked = prefs.getBoolean(PREF_UP, true)
         binding.switchDown.isChecked = prefs.getBoolean(PREF_DOWN, true)
@@ -97,18 +89,14 @@ class MainActivity : AppCompatActivity() {
         binding.switchOk.setOnCheckedChangeListener { _, c -> prefs.edit().putBoolean(PREF_THUMBS, c).apply() }
     }
 
-    /** 启动手势控制服务 */
     private fun startGestureService() {
-        // 检查所有权限
         if (!checkAllPermissions()) return
 
-        // 检查无障碍服务
         if (!isAccessibilityServiceEnabled()) {
             showAccessibilityDialog()
             return
         }
 
-        // 启动前台服务
         val serviceIntent = Intent(this, GestureControlService::class.java)
         ContextCompat.startForegroundService(this, serviceIntent)
 
@@ -117,7 +105,6 @@ class MainActivity : AppCompatActivity() {
         Toast.makeText(this, "手势识别已启动", Toast.LENGTH_SHORT).show()
     }
 
-    /** 停止手势控制服务 */
     private fun stopGestureService() {
         val serviceIntent = Intent(this, GestureControlService::class.java)
         stopService(serviceIntent)
@@ -127,9 +114,7 @@ class MainActivity : AppCompatActivity() {
         Toast.makeText(this, "手势识别已停止", Toast.LENGTH_SHORT).show()
     }
 
-    /** 检查所有必要权限 */
     private fun checkAllPermissions(): Boolean {
-        // 1. 相机权限
         if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.CAMERA)
             != PackageManager.PERMISSION_GRANTED
         ) {
@@ -137,7 +122,6 @@ class MainActivity : AppCompatActivity() {
             return false
         }
 
-        // 2. 悬浮窗权限
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
             !Settings.canDrawOverlays(this)
         ) {
@@ -145,7 +129,6 @@ class MainActivity : AppCompatActivity() {
             return false
         }
 
-        // 3. 通知权限（Android 13+）
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS)
                 != PackageManager.PERMISSION_GRANTED
@@ -160,9 +143,8 @@ class MainActivity : AppCompatActivity() {
 
     private val requestPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
-    ) { /* 继续 */ }
+    ) {  }
 
-    /** 检查悬浮窗权限 */
     private fun checkOverlayPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
             !Settings.canDrawOverlays(this)
@@ -171,7 +153,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** 检查无障碍服务是否开启 */
     private fun isAccessibilityServiceEnabled(): Boolean {
         val am = getSystemService(Context.ACCESSIBILITY_SERVICE) as AccessibilityManager
         val enabledServices = am.getEnabledAccessibilityServiceList(
@@ -182,7 +163,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** 更新服务状态UI */
     private fun updateServiceStatus(running: Boolean) {
         if (running) {
             binding.statusIndicator.setBackgroundResource(
@@ -219,18 +199,15 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** 更新权限状态文字 */
     private fun updatePermissionStatus() {
         val permissions = mutableListOf<String>()
 
-        // 相机
         permissions.add(
             if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.CAMERA)
                 == PackageManager.PERMISSION_GRANTED
             ) "✓ 相机权限" else "✗ 相机权限"
         )
 
-        // 悬浮窗
         permissions.add(
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M &&
                 Settings.canDrawOverlays(this)
@@ -238,7 +215,6 @@ class MainActivity : AppCompatActivity() {
             else "✗ 悬浮窗权限"
         )
 
-        // 无障碍
         permissions.add(
             if (isAccessibilityServiceEnabled()) "✓ 无障碍服务" else "✗ 无障碍服务"
         )
@@ -246,7 +222,6 @@ class MainActivity : AppCompatActivity() {
         binding.permissionStatus.text = permissions.joinToString("  ·  ")
     }
 
-    /** 显示悬浮窗权限对话框 */
     private fun showOverlayPermissionDialog() {
         AlertDialog.Builder(this)
             .setTitle("需要悬浮窗权限")
@@ -262,7 +237,6 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
-    /** 显示无障碍服务对话框 */
     private fun showAccessibilityDialog() {
         AlertDialog.Builder(this)
             .setTitle("需要无障碍服务")
@@ -284,7 +258,6 @@ class MainActivity : AppCompatActivity() {
     }
 
 
-    /** 显示日志对话框 */
     private fun showLogDialog() {
         val logs = GestureLogger.getFormattedLogs()
         if (logs.isEmpty()) {
@@ -307,7 +280,6 @@ class MainActivity : AppCompatActivity() {
             .show()
     }
 
-    /** 显示错误通知 */
     private fun showErrorNotification(count: Int) {
         if (count > 0) {
             binding.permissionStatus.post {
@@ -320,6 +292,5 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        // 不自动停止服务 - 用户可能希望后台继续运行
     }
 }

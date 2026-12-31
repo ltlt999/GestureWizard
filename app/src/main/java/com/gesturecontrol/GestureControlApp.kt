@@ -2,9 +2,6 @@ package com.gesturecontrol
 
 import android.app.Application
 
-/**
- * 全局Application类 - 持有手势动作处理器和日志系统实例
- */
 class GestureControlApp : Application() {
 
     companion object {

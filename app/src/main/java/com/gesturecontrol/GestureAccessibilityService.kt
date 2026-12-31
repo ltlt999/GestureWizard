@@ -4,10 +4,6 @@ import android.accessibilityservice.AccessibilityService
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 
-/**
- * 无障碍服务 - 负责执行屏幕手势操作（滑动、点击）
- * 需要在系统设置中手动开启
- */
 class GestureAccessibilityService : AccessibilityService() {
 
     companion object {
@@ -21,12 +17,10 @@ class GestureAccessibilityService : AccessibilityService() {
         instance = this
         Log.d(TAG, "无障碍服务已连接")
 
-        // 通知手势处理器
         GestureControlApp.actionHandler?.setAccessibilityService(this)
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
-        // 不需要处理具体事件，只用于执行手势
     }
 
     override fun onInterrupt() {

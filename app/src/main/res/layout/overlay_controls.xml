@@ -7,7 +7,6 @@
     android:layout_height="match_parent"
     android:background="@drawable/overlay_bg">
 
-    <!-- 摄像头预览 -->
     <androidx.camera.view.PreviewView
         android:id="@+id/overlay_camera_preview"
         android:layout_width="match_parent"
@@ -17,7 +16,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- 手势标签 -->
     <TextView
         android:id="@+id/overlay_gesture_label"
         android:layout_width="0dp"
@@ -35,7 +33,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@id/overlay_camera_preview" />
 
-    <!-- 底部工具栏 -->
     <LinearLayout
         android:id="@+id/overlay_handle_bar"
         android:layout_width="match_parent"

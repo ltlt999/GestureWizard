@@ -1,4 +1,3 @@
-# Android
 *.apk
 *.ap_
 *.dex
@@ -8,12 +7,10 @@ gen/
 out/
 build/
 
-# Gradle
 .gradle/
 build/
 !gradle/wrapper/gradle-wrapper.jar
 
-# IDE
 .idea/
 *.iml
 *.iws
@@ -23,12 +20,10 @@ local.properties
 *.swp
 *.swo
 
-# SDK
 android-sdk/
 cmdline-tools.zip
 install_sdk.bat
 install_sdk.ps1
 
-# OS
 Thumbs.db
 Desktop.ini

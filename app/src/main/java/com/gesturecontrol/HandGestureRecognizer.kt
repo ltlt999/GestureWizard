@@ -35,7 +35,6 @@ class HandGestureRecognizer(private val context: Context) {
     private var isModelReady = false
     private var lastGestureTime = 0L
 
-    // 手势开关（由 GestureControlService 设置）
     var enableSwipeUp = true
     var enableSwipeDown = true
     var enableThumbsUpGesture = true
@@ -97,7 +96,6 @@ class HandGestureRecognizer(private val context: Context) {
         }
     }
 
-    // ==================== 图像格式转换 ====================
 
     private fun imageProxyToBitmap(imageProxy: ImageProxy): Bitmap? {
         return try {
@@ -149,7 +147,6 @@ class HandGestureRecognizer(private val context: Context) {
         return nv21
     }
 
-    // ==================== 手势检测逻辑 ====================
 
     private fun onLandmarkResult(result: HandLandmarkerResult, input: MPImage) {
         if (result.landmarks().isEmpty()) {
@@ -162,8 +159,6 @@ class HandGestureRecognizer(private val context: Context) {
 
         if (now - lastGestureTime < GESTURE_COOLDOWN_MS) return
 
-        // 1. 优先检测竖大拇指
-        // 预锁：拇指一伸直就锁滑动，给大拇指判定留时间
         val thumbTip = landmarks[4]
         val thumbIP = landmarks[3]
         val wrist = landmarks[0]
@@ -177,16 +172,14 @@ class HandGestureRecognizer(private val context: Context) {
         }
         if (thumbsPreLock > 0) {
             thumbsPreLock--
-            return // 锁住，不做滑动检测
+            return
         }
 
-        // 2. 检测手部上下挥动
         if (enableSwipeUp || enableSwipeDown) {
             detectHandMovement(landmarks, now)
         }
     }
 
-    /** 检测竖大拇指 */
     private fun isThumbsUp(
         landmarks: List<com.google.mediapipe.tasks.components.containers.NormalizedLandmark>
     ): Boolean {
@@ -215,7 +208,6 @@ class HandGestureRecognizer(private val context: Context) {
         return thumbExtended && thumbAligned && thumbHigher && curledCount >= 3
     }
 
-    /** 检测手部上下挥动 - 总位移法（捕捉真实轨迹，不被帧间抖动稀释） */
     private fun detectHandMovement(
         landmarks: List<com.google.mediapipe.tasks.components.containers.NormalizedLandmark>,
         now: Long
@@ -226,10 +218,8 @@ class HandGestureRecognizer(private val context: Context) {
         if (wristHistory.size > HISTORY_SIZE) wristHistory.removeFirst()
         if (wristHistory.size < 3) return
 
-        // 总位移 = 最新 - 最旧，反映整个窗口内的真实移动量
         val totalDelta = wristY - wristHistory.elementAt(0)
 
-        // 死区：过滤 MediaPipe 自然抖动，不给挥手就不触发
         if (abs(totalDelta) < DEAD_ZONE) {
             upConfirmation = maxOf(upConfirmation - 1, 0)
             downConfirmation = maxOf(downConfirmation - 1, 0)

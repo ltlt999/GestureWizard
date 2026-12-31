@@ -6,9 +6,6 @@ import java.util.ArrayList
 import java.util.Date
 import java.util.Locale
 
-/**
- * 手势精灵日志系统 - 内存环形缓冲区，记录所有错误和事件
- */
 object GestureLogger {
 
     private const val TAG = "GestureLogger"
@@ -37,13 +34,11 @@ object GestureLogger {
             logs.add(entry)
             if (logs.size > MAX_LOG_ENTRIES) logs.removeAt(0)
         }
-        // 同时输出到 Android Logcat
         when (level) {
             "E" -> Log.e(tag, msg)
             "W" -> Log.w(tag, msg)
             else -> Log.d(tag, msg)
         }
-        // 通知监听器（UI更新）
         synchronized(listeners) {
             listeners.forEach { it(entry) }
         }

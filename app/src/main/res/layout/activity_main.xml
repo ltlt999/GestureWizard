@@ -12,7 +12,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-    <!-- 渐变背景层 -->
     <View
         android:id="@+id/gradient_bg"
         android:layout_width="match_parent"
@@ -20,7 +19,6 @@
         android:background="@drawable/bg_gradient"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <!-- 应用标题 -->
     <TextView
         android:id="@+id/app_title"
         android:layout_width="wrap_content"
@@ -46,7 +44,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/app_title" />
 
-    <!-- 状态卡片 -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/status_card"
         android:layout_width="0dp"
@@ -67,7 +64,6 @@
             android:layout_height="wrap_content"
             android:padding="24dp">
 
-            <!-- 状态指示灯 -->
             <View
                 android:id="@+id/status_indicator"
                 android:layout_width="12dp"
@@ -77,7 +73,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="@id/status_text" />
 
-            <!-- 状态文字 -->
             <TextView
                 android:id="@+id/status_text"
                 android:layout_width="0dp"
@@ -91,7 +86,6 @@
                 app:layout_constraintStart_toEndOf="@id/status_indicator"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- 状态子文字 -->
             <TextView
                 android:id="@+id/status_subtext"
                 android:layout_width="0dp"
@@ -108,7 +102,6 @@
 
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- 控制按钮 -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_toggle_service"
         android:layout_width="0dp"
@@ -126,7 +119,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/status_card" />
 
-    <!-- 手势开关卡片 -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/toggle_card"
         android:layout_width="0dp"
@@ -192,7 +184,6 @@
 
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- 手势说明卡片 -->
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/gesture_guide_card"
         android:layout_width="0dp"
@@ -224,7 +215,6 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <!-- 手势1：手往上 -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/gesture_item_up"
                 android:layout_width="0dp"
@@ -268,7 +258,6 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- 手势2：手往下 -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/gesture_item_down"
                 android:layout_width="0dp"
@@ -312,7 +301,6 @@
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-            <!-- 手势3：竖大拇指（点赞） -->
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/gesture_item_like"
                 android:layout_width="0dp"
@@ -360,7 +348,6 @@
 
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- 权限状态 -->
     <TextView
         android:id="@+id/permission_status"
         android:layout_width="0dp"
@@ -374,7 +361,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/gesture_guide_card" />
 
-    <!-- 查看日志按钮 -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_view_logs"
         style="@style/Widget.MaterialComponents.Button.TextButton"
@@ -390,7 +376,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/permission_status" />
 
-    <!-- 底部版本 -->
     <TextView
         android:id="@+id/app_version"
         android:layout_width="wrap_content"
